@@ -1,116 +1,50 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
-	"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
-
-<!-- Mirrored from pyproxyswitch.kder.info/ by HTTrack Website Copier/3.x [XR&CO'2014], Fri, 23 Jun 2023 09:20:17 GMT -->
+<!doctype html>
+<html lang="zh-CN">
 <head>
-			<title>PyProxySwitch</title>
-			<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-			<meta name="description" content="快速代理切换软件" />
-			<meta name="keywords" content="PyProxySwitch,PPS,proxy,switcher" />	<meta name="robots" content="index,follow" />
-	<meta name="author" content="Kder" />
-	<link rel="stylesheet" type="text/css" href="css/style.css" />
-	<script type="text/javascript">
-  var _gaq = _gaq || [];
-  _gaq.push(['_setAccount', 'UA-9499950-4']);
-  _gaq.push(['_trackPageview']);
-
-  (function() {
-    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
-    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
-    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
-  })();
-</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PyProxySwitch 是一个使用 Python 原生 HTTP/SOCKS 核心的跨平台上游代理切换工具。">
+  <title>PyProxySwitch — 快速、可靠的上游代理切换</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div id="wrapper">
-	<div id="header">
-		<div id="top">
-			<ul id="topmenu">
-                <li><a href="download.html" title="Download">下载</a></li>
-				<li><a href="screenshot.html" title="Screenshot">界面截图</a></li>
-				<li><a href="documentation.html" title="Document">使用说明</a></li>
-				<li><a href="changelog.html" title="Changelog">版本更新记录</a></li>
-				<li><a href="support.html" title="Support">帮助与支持</a></li>
-				<li><a href="http://sourceforge.net/donate/index.php?group_id=341714">捐助</a></li>
-                
-			</ul>
-			<div id="search">
-					<form id="search_engine" method="post" action="http://pyproxyswitch.kder.info/" accept-charset="UTF-8">
-		<p><input class="searchfield" name="search_query" type="text" id="keywords" value="&#20851;&#38190;&#23383;" onfocus="document.forms['search_engine'].keywords.value='';" onblur="if (document.forms['search_engine'].keywords.value == '') document.forms['search_engine'].keywords.value='&#20851;&#38190;&#23383;';" />
-		<input class="searchbutton" name="submit" type="submit" value="&#25628;&#32034;" /></p>
-	</form>
-			</div>
-		</div>
-		<div id="logo">
-			<h1><a href="index.html"><img id="logo-img" src="images/PyProxySwitch-Logo.png" alt="logo" /></a><a href="index.html">PyProxySwitch</a></h1>
-			<p>快速代理切换软件</p>
-		</div>
-	</div>
-	<div id="content">
-		<div id="main">
-			<h2>PyProxySwitch(PPS)</h2><h2>简介</h2>
+<header class="site-header">
+  <nav class="nav" aria-label="主导航">
+    <a class="brand" href="index.html"><img src="images/PyProxySwitch-Logo.png" alt=""><span>PyProxySwitch</span></a>
+    <div class="nav-links"><a href="index.html" aria-current="page">首页</a><a href="download.html">下载</a><a href="documentation.html">文档</a><a href="changelog.html">更新记录</a><a href="screenshot.html">界面</a><a href="support.html">支持</a></div>
+  </nav>
+  <div class="hero">
+    <span class="badge">当前版本 4.0.1 · 2026-07-18</span>
+    <h1>一个端口，随时切换 HTTP 与 SOCKS 上游</h1>
+    <p>PyProxySwitch 是跨平台的桌面代理切换工具。应用始终连接同一个本地端口；你只需从系统托盘选择上游，新连接便会立即采用新的路由。</p>
+    <div class="actions"><a class="button" href="documentation/usage.html">快速开始</a><a class="button secondary" href="https://github.com/kderlin/PyProxySwitch">查看 GitHub 源码</a></div>
+  </div>
+</header>
+<main class="page">
+  <section class="grid" aria-label="核心特性">
+    <article class="card"><h2>Python 原生核心</h2><p>4.0 起，本地代理服务器完全由 Python 标准库实现，不再启动或依赖 3proxy、polipo、IP Relay 等第三方二进制。</p></article>
+    <article class="card"><h2>无重启热切换</h2><p>切换上游只会原子替换内存路由快照，不重启监听套接字。已有连接保持原路由，新连接立即使用新路由。</p></article>
+    <article class="card"><h2>多协议同端口</h2><p>本地端口自动识别 HTTP、SOCKS4/SOCKS4a 和 SOCKS5；上游可选 HTTP、SOCKS4、SOCKS5 或 NoProxy 直连。</p></article>
+  </section>
 
-<p>PyProxySwitch(PPS)是一个跨平台的代理切换程序，本程序的主要结构是 本地代理服务器（基于3proxy/polipo/iprelay） + 快速切换父级代理（基于Python+PyQt），实现快速切换各种应用程序（如浏览器等）的代理设置。 </p>
+  <section>
+    <h2>工作方式</h2>
+    <p class="lede">把浏览器、命令行工具或其他网络应用的代理统一设置为 <code>127.0.0.1:8888</code>。之后只在 PyProxySwitch 的托盘菜单中切换上游，无需反复修改每个应用。</p>
+    <div class="callout"><p><strong>默认更安全：</strong>服务仅监听 <code>127.0.0.1</code>，不会意外成为局域网公开代理。确需远程访问时，可在 <code>PPS.conf</code> 中显式修改 <code>LOCAL_ADDRESS</code>，并自行配置防火墙和访问边界。</p></div>
+  </section>
 
-<h3>界面截图</h3>
-<p>PyProxySwitch系统托盘菜单</p>
-<p><img src="images/PyProxySwitch_Screenshot.png" alt="PyProxySwitch系统托盘菜单" /></p>
-
-<h3>主要功能：</h3>
-<ul>
-<li>使用系统托盘菜单快速切换代理 </li><li>基于图形界面添加/修改/删除代理 </li><li>通过图形界面或命令行批量添加、删除代理 </li><li>支持所有有代理设置的网络程序，如浏览器、IM等，只需把代理设置为127.0.0.1:8888即可 </li><li>支持HTTP、Socket4、5代理 </li>
-</ul>
-<p></p>
-<h2>使用说明</h2>
-
-<p><a href="documentation/usage.html" title="documentation/usage">一般用法</a></p>
-<p><a href="documentation/customization.html" title="documentation/customization">高级自定义</a></p>
-<p><a href="documentation/system-requirement.html" title="documentation/system-requirement">系统要求</a></p>
-<hr/>
-
-<h2>Introduction</h2>
-<p><i>PyProxySwitch</i> is a cross-platform proxy switcher based on 3proxy/polipo/IP Relay ,used to fast change proxy for browsers(Firefox,IE, etc.) and other Internet applications, writen in Python.</p>		</div>
-		<div id="side">
-			<div class="single">
-                <h3>项目信息</h3>
-					<ul>
-                        <li>
-                        <a href="robots.txt.html" title="PyProxySwitch在Sourceforge">SourceForge上的项目页面</a>
-                        </li>
-                        <li>
-                        <a href="http://pyproxyswitch.git.sourceforge.net/git/gitweb-index.cgi" title="源码">git源码库</a>
-                        </li>
-						<li><a href="news.html" title="项目动态 - 开发动态,版本发布">项目动态</a></li>
-						<li><a href="contactme.html" title="联系我">联系我</a></li>
-						<li><a href="license.html" title="license">许可协议</a></li>
-						<li><a href="credits.html" title="致谢">致谢</a></li>
-						<li><a href="rss-articles/index.html" title="RSS Feed">RSS</a></li>
-						<li><a href="http://sourceforge.net/donate/index.php?group_id=341714">捐助PyProxySwitch</a>
-                        <a href="http://sourceforge.net/donate/index.php?group_id=341714"><img src="images.sourceforge.net/images/project-support.jpg" width="88" height="32" alt="支持PyProxySwitch" /></a></li>
-					</ul>
-				<h3>相关链接</h3>
-                    <ul>
-                        <li><a href="http://code.google.com/p/pyproxyswitch/" rel="nofollow">PPS on Google Code</a></li>
-                        <li><a href="http://python.org/" rel="nofollow">Python</a></li>
-                        <li><a href="http://www.riverbankcomputing.co.uk/software/pyqt/download" rel="nofollow">PyQt</a></li>
-                        <li><a href="http://cx-freeze.sourceforge.net/" rel="nofollow">cx_Freeze</a></li>
-                        <li><a href="http://www.pps.jussieu.fr/~jch/software/polipo/" rel="nofollow">polipo</a></li>
-                        <li><a href="http://3proxy.ru/" rel="nofollow">3proxy</a></li>
-                        <li><a href="http://iprelay.sourceforge.net/" rel="nofollow">iprelay</a></li>
-                    </ul>
-							</div>
-		</div>
-	</div>
-	<div id="footer">
-        <p style="text-align: center;">Copyright &copy; 2009-2010 <strong><a href="http://www.kder.info/" title="Kder's blog">Kder</a></strong>. All Rights Reserved.
-         | Site based on <a href="http://snewscms.com/" title="sNews CMS" onclick="target='_blank';">sNews</a>  |  Hosted on <a href="http://sourceforge.net/projects/pyproxyswitch" title="PyProxySwitch at SourceForge.net"><img src="http://sflogo.sourceforge.net/sflogo.php?group_id=341714&amp;type=10" width="80" height="15" alt="SourceForge.net" /></a>
-           <br /><a href="http://validator.w3.org/check?uri=referer">Valid XHTML 1.0 Strict</a>
-          |  <a href="http://jigsaw.w3.org/css-validator/check/referer">Valid CSS!</a>  |  <a href="sitemap.html" title="站点地图">Sitemap</a> | <a href="login.html" title="Login">Login</a>
-        </p>
-    </div>
-</div>
+  <section>
+    <h2>协议与能力</h2>
+    <table>
+      <thead><tr><th>方向</th><th>支持</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>客户端 → PPS</td><td>HTTP、HTTPS CONNECT、SOCKS4/SOCKS4a、SOCKS5</td><td>同一个本地 TCP 端口自动识别协议</td></tr>
+        <tr><td>PPS → 上游</td><td>HTTP、SOCKS4、SOCKS5、直连</td><td>支持 HTTP Basic 与 SOCKS5 用户名/密码认证</td></tr>
+        <tr><td>范围</td><td>TCP 代理</td><td>不提供 SOCKS BIND、SOCKS5 UDP ASSOCIATE 或内容缓存</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+<footer class="site-footer"><div class="inner"><p>PyProxySwitch · Apache License 2.0</p><p><a href="https://github.com/kderlin/PyProxySwitch">源码</a> · <a href="license.html">许可</a> · <a href="contactme.html">联系</a></p></div></footer>
 </body>
-
-<!-- Mirrored from pyproxyswitch.kder.info/ by HTTrack Website Copier/3.x [XR&CO'2014], Fri, 23 Jun 2023 09:20:18 GMT -->
 </html>

@@ -1,132 +1,61 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
-	"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
-
-<!-- Mirrored from pyproxyswitch.kder.info/documentation/customization by HTTrack Website Copier/3.x [XR&CO'2014], Fri, 23 Jun 2023 09:20:30 GMT -->
+<!doctype html>
+<html lang="zh-CN">
 <head>
-	<base  />
-			<title>高级自定义 - 使用说明 - PyProxySwitch</title>
-			<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-			<meta name="description" content="PyProxySwitch高级自定义用法" />
-			<meta name="keywords" content="PyProxySwitch,高级,用法,自定义" />	<meta name="robots" content="index,follow" />
-	<meta name="author" content="Kder" />
-	<link rel="stylesheet" type="text/css" href="../css/style.css" />
-	<script type="text/javascript">
-  var _gaq = _gaq || [];
-  _gaq.push(['_setAccount', 'UA-9499950-4']);
-  _gaq.push(['_trackPageview']);
-
-  (function() {
-    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
-    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
-    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
-  })();
-</script>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PyProxySwitch 用户目录、配置文件、代理列表、认证、日志和安全说明。">
+  <title>配置与高级说明 — PyProxySwitch</title><link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-<div id="wrapper">
-	<div id="header">
-		<div id="top">
-			<ul id="topmenu">
-                <li><a href="../download.html" title="Download">下载</a></li>
-				<li><a href="../screenshot.html" title="Screenshot">界面截图</a></li>
-				<li><a href="../documentation.html" title="Document">使用说明</a></li>
-				<li><a href="../changelog.html" title="Changelog">版本更新记录</a></li>
-				<li><a href="../support.html" title="Support">帮助与支持</a></li>
-				<li><a href="http://sourceforge.net/donate/index.php?group_id=341714">捐助</a></li>
-                
-			</ul>
-			<div id="search">
-					<form id="search_engine" method="post" action="http://pyproxyswitch.kder.info/" accept-charset="UTF-8">
-		<p><input class="searchfield" name="search_query" type="text" id="keywords" value="&#20851;&#38190;&#23383;" onfocus="document.forms['search_engine'].keywords.value='';" onblur="if (document.forms['search_engine'].keywords.value == '') document.forms['search_engine'].keywords.value='&#20851;&#38190;&#23383;';" />
-		<input class="searchbutton" name="submit" type="submit" value="&#25628;&#32034;" /></p>
-	</form>
-			</div>
-		</div>
-		<div id="logo">
-			<h1><a href="../index.html"><img id="logo-img" src="../images/PyProxySwitch-Logo.png" alt="logo" /></a><a href="../index.html">PyProxySwitch</a></h1>
-			<p>快速代理切换软件</p>
-		</div>
-	</div>
-	<div id="content">
-		<div id="main">
-			<h2>高级自定义</h2><h2>自定义代理及菜单项</h2>
+<header class="site-header"><nav class="nav" aria-label="主导航"><a class="brand" href="../index.html"><img src="../images/PyProxySwitch-Logo.png" alt=""><span>PyProxySwitch</span></a><div class="nav-links"><a href="../index.html">首页</a><a href="../download.html">下载</a><a href="../documentation.html" aria-current="page">文档</a><a href="../changelog.html">更新记录</a><a href="../screenshot.html">界面</a><a href="../support.html">支持</a></div></nav><div class="hero compact"><h1>配置与高级说明</h1><p>理解配置持久化、监听边界、认证格式和代理核心行为。</p></div></header>
+<main class="page layout">
+  <article class="content">
+    <h2 id="files">用户数据文件</h2>
+    <p>4.0.1 将可变数据放在操作系统的当前用户目录，而不是源码目录或安装包内部。目录由 platformdirs 按平台确定；Windows 的配置通常位于 <code>%APPDATA%\Kder\PyProxySwitch</code>。</p>
+    <table><thead><tr><th>文件</th><th>用途</th></tr></thead><tbody><tr><td><code>PPS.conf</code></td><td>JSON 格式的程序设置</td></tr><tr><td><code>proxy.txt</code></td><td>UTF-8 上游代理列表</td></tr><tr><td><code>PyProxySwitch.log</code></td><td>轮转日志；默认位于平台用户日志目录，也可自定义</td></tr></tbody></table>
+    <p>首次运行只创建缺失文件，不覆盖已有配置。程序保存设置与代理列表时使用原子替换，降低写入中断造成文件损坏的风险。</p>
 
-<h3>使用pps_config(py源代码或者exe可执行文件)【推荐】</h3>
-<p>pps_config 是<code>PyProxySwitch</code>(PPS)的配置程序，可以为PPS添加或者删除代理 </p>
-<h4>用法：</h4>
-<ul><li>添加代理(仅支持添加单个代理，批量添加请使用pps_config配合proxy.txt，其用法请见http://pyproxyswitch.kder.info/documentation或README_zh_CN.txt)： </li>
-</ul>
+    <h2 id="config">PPS.conf</h2>
+    <pre><code>{
+  "CONNECT_TIMEOUT": 15,
+  "DEBUG": 0,
+  "DEFAULT_ITEM": "NoProxy",
+  "LANG": "zh_CN",
+  "LAST_ITEM": "NoProxy",
+  "LOCAL_ADDRESS": "127.0.0.1",
+  "LOCAL_PORT": 8888,
+  "LOG_PATH": "",
+  "SHOW_WELCOME": 0
+}</code></pre>
+    <table><thead><tr><th>配置项</th><th>说明</th></tr></thead><tbody>
+      <tr><td><code>LOCAL_ADDRESS</code></td><td>本地监听地址，默认为仅本机可访问的 <code>127.0.0.1</code></td></tr>
+      <tr><td><code>LOCAL_PORT</code></td><td>本地入口端口，范围 1–65535；修改端口需要重新绑定监听套接字</td></tr>
+      <tr><td><code>CONNECT_TIMEOUT</code></td><td>建立目标或上游连接的超时秒数，必须大于 0</td></tr>
+      <tr><td><code>DEFAULT_ITEM</code> / <code>LAST_ITEM</code></td><td>默认选择和上次选择的代理名称</td></tr>
+      <tr><td><code>LANG</code></td><td><code>zh_CN</code> 或 <code>en</code></td></tr>
+      <tr><td><code>DEBUG</code></td><td>设为 1 时启用更详细的控制台调试输出</td></tr>
+      <tr><td><code>LOG_PATH</code></td><td>空字符串使用平台默认日志目录；也可指定自定义目录</td></tr>
+    </tbody></table>
 
-<p>pps_config add 代理名称 代理地址:端口 用户名:密码 代理类型  </p>
-<p>代理名称可以是自定义的任何名字，[用户名:密码]仅用于需要认证的代理，一般情况下不需要，可省略 
-</p><p>代理类型也可省略（默认是HTTP），支持的类型有SOCKS4和SOCKS5</p>
-<p>例如：pps_config add test1 <code>test1.com:8080 </code> </p>
-<p>pps_config add test2 <code>test2.com:8080 user:pass</code></p>
-<p>pps_config add socks_proxy <code>socksproxy.com:3128</code> SOCKS5 </p>
-<p>或者：pps_config add test3 <code>1.2.3.4:80</code> </p>
-<ul><li>删除代理(支持批量删除)： </li></ul>
-<p>pps_config del 代理名称1 代理名称2 ... </p>
-<p>例如：pps_config del test1 </p>
-<p>pps_config del test1 test2 test3 </p>
+    <h2 id="proxy-list">proxy.txt</h2>
+    <pre><code># name address:port [username:password] [HTTP|SOCKS4|SOCKS5]
+home proxy.example.com:8080
+auth proxy.example.com:3128 alice:secret HTTP
+socks socks.example.com:1080 SOCKS5</code></pre>
+    <ul><li>代理名称必须唯一，且不能使用 <code>NoProxy</code>、<code>Default</code>、<code>System</code> 或 <code>None</code> 等保留名。</li><li>端口必须为 1–65535；无效行会被跳过并写入警告日志。</li><li>SOCKS5 认证必须同时提供用户名和密码，每项 UTF-8 编码不超过 255 字节。</li><li>SOCKS4 的“用户名”作为 user ID 使用；HTTP 认证使用 Basic 方式。</li></ul>
 
+    <h2 id="listener">监听地址与安全</h2>
+    <div class="callout warning"><p>将 <code>LOCAL_ADDRESS</code> 改为 <code>0.0.0.0</code> 或局域网地址，会让其他设备有机会访问本地代理。PyProxySwitch 的本地入口没有客户端认证或访问控制；仅在受信网络中使用，并通过主机防火墙限制来源。</p></div>
+    <p>修改上游代理不会重启监听器；修改 <code>LOCAL_PORT</code> 则必须重新绑定。如果新端口不可用，界面会恢复原配置并报告错误。</p>
 
-<h4>【不推荐】手动设置代理及菜单项</h4>
+    <h2 id="transport">连接与转发行为</h2>
+    <ul><li>代理核心在独立后台线程的单个 asyncio 事件循环中运行。</li><li>HTTPS CONNECT 与 SOCKS 连接采用双向 TCP 隧道，并使用传输层背压。</li><li>普通明文 HTTP 请求会显式使用 <code>Connection: close</code>，避免跨主机复用同一代理连接造成错误。</li><li>上游热切换只影响新连接，保证已建立会话的路由不会中途改变。</li></ul>
 
-<p>cfg目录下的配置文件PPS.conf中可以定义菜单项，3proxy/polipo目录下是各个菜单项对应的配置文件，自带的几个仅是作者自用的代理设置，用户可根据需要进行自定义，其中最主要的是父级代理parentProxy的设置，其他更高级的用法可参见3proxy/polipo/iprelay各自的文档。 
-</p>
-
-<p>以polipo为例，比如你的代理地址是<code>1.2.3.4:80</code> 
-</p>
-<ol><li>打开cfg/polipo目录下一个配置文件，例如Tor.conf，找到类似这一行 parentProxy = "127.0.0.1:9050"，将其改为你的代理地址：parentProxy = "1.2.3.4:80"，保存 </li>
-<li> 然后把Tor.conf改为你想要的名称，例如proxy1.conf</li>
-<li>修改cfg/PPS.conf文件，找到 “CFG_polipo = ” ，将它后面的列表中, 添加配置文件名,不加.conf，多个之间用逗号隔开，例如 ['proxy1']、['proxy1', 'proxy2']</li>
-<li>退出，重新启动PyProxySwitch，右键，就可以切换到你新添加的代理了。 </li></ol>
-<p>若用的是3proxy，则要修改cfg/3proxy目录下的对应文件中的<code>parent 1000 http 1.2.3.4 80</code>为 <code>parent 1000 http 地址 端口</code>
-　的形式。 </p>
-
-<p>默认的本地代理程序是polipo（支持内容缓存，功能强大），另外还有3proxy（支持DNS缓存，不支持内容缓存，功能强大）和ip_relay（仅是端口转发，本身无代理功能） 
-</p>		</div>
-		<div id="side">
-			<div class="single">
-                <h3>项目信息</h3>
-					<ul>
-                        <li>
-                        <a href="../robots.txt.html" title="PyProxySwitch在Sourceforge">SourceForge上的项目页面</a>
-                        </li>
-                        <li>
-                        <a href="http://pyproxyswitch.git.sourceforge.net/git/gitweb-index.cgi" title="源码">git源码库</a>
-                        </li>
-						<li><a href="../news.html" title="项目动态 - 开发动态,版本发布">项目动态</a></li>
-						<li><a href="../contactme.html" title="联系我">联系我</a></li>
-						<li><a href="../license.html" title="license">许可协议</a></li>
-						<li><a href="../credits.html" title="致谢">致谢</a></li>
-						<li><a href="../rss-articles/index.html" title="RSS Feed">RSS</a></li>
-						<li><a href="http://sourceforge.net/donate/index.php?group_id=341714">捐助PyProxySwitch</a>
-                        <a href="http://sourceforge.net/donate/index.php?group_id=341714"><img src="../images.sourceforge.net/images/project-support.jpg" width="88" height="32" alt="支持PyProxySwitch" /></a></li>
-					</ul>
-				<h3>相关链接</h3>
-                    <ul>
-                        <li><a href="http://code.google.com/p/pyproxyswitch/" rel="nofollow">PPS on Google Code</a></li>
-                        <li><a href="http://python.org/" rel="nofollow">Python</a></li>
-                        <li><a href="http://www.riverbankcomputing.co.uk/software/pyqt/download" rel="nofollow">PyQt</a></li>
-                        <li><a href="http://cx-freeze.sourceforge.net/" rel="nofollow">cx_Freeze</a></li>
-                        <li><a href="http://www.pps.jussieu.fr/~jch/software/polipo/" rel="nofollow">polipo</a></li>
-                        <li><a href="http://3proxy.ru/" rel="nofollow">3proxy</a></li>
-                        <li><a href="http://iprelay.sourceforge.net/" rel="nofollow">iprelay</a></li>
-                    </ul>
-							</div>
-		</div>
-	</div>
-	<div id="footer">
-        <p style="text-align: center;">Copyright &copy; 2009-2010 <strong><a href="http://www.kder.info/" title="Kder's blog">Kder</a></strong>. All Rights Reserved.
-         | Site based on <a href="http://snewscms.com/" title="sNews CMS" onclick="target='_blank';">sNews</a>  |  Hosted on <a href="http://sourceforge.net/projects/pyproxyswitch" title="PyProxySwitch at SourceForge.net"><img src="http://sflogo.sourceforge.net/sflogo.php?group_id=341714&amp;type=10" width="80" height="15" alt="SourceForge.net" /></a>
-           <br /><a href="http://validator.w3.org/check?uri=referer">Valid XHTML 1.0 Strict</a>
-          |  <a href="http://jigsaw.w3.org/css-validator/check/referer">Valid CSS!</a>  |  <a href="../sitemap.html" title="站点地图">Sitemap</a> | <a href="../login.html" title="Login">Login</a>
-        </p>
-    </div>
-</div>
+    <h2 id="logs">日志与排障</h2>
+    <p>日志文件名为 <code>PyProxySwitch.log</code>，单文件最大 5 MiB，保留 3 个轮转备份。连接失败、无效代理行、端口占用和配置写入失败都会记录。临时排障可用：</p>
+    <pre><code>pyproxyswitch --log-level DEBUG</code></pre>
+  </article>
+  <aside class="toc"><strong>本页目录</strong><a href="#files">用户数据</a><a href="#config">PPS.conf</a><a href="#proxy-list">proxy.txt</a><a href="#listener">监听安全</a><a href="#transport">转发行为</a><a href="#logs">日志排障</a></aside>
+</main>
+<footer class="site-footer"><div class="inner"><p>另请参阅：<a href="system-requirement.html">系统要求与限制</a></p><p><a href="../documentation.html">返回文档</a></p></div></footer>
 </body>
-
-<!-- Mirrored from pyproxyswitch.kder.info/documentation/customization by HTTrack Website Copier/3.x [XR&CO'2014], Fri, 23 Jun 2023 09:20:30 GMT -->
 </html>
