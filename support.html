@@ -11,7 +11,7 @@
   <h3>HTTP 可用但某个协议不可用</h3><p>确认应用选择了正确的客户端协议。PyProxySwitch 本地入口虽可自动识别协议，但应用发出的握手仍必须符合 HTTP、SOCKS4/SOCKS4a 或 SOCKS5。</p>
   <h3>SOCKS5 认证失败</h3><p>SOCKS5 必须同时填写用户名与密码，每项 UTF-8 编码不超过 255 字节。还应确认上游确实启用了用户名/密码认证方法。</p>
   <h3>局域网设备无法连接</h3><p>默认只监听回环地址，这是安全设计。确需共享时需修改 <code>LOCAL_ADDRESS</code> 并配置防火墙；本地入口没有客户端认证，不建议暴露到不受信网络。</p>
-  <h2 id="report">报告问题</h2><p>请前往 <a href="https://github.com/kderlin/PyProxySwitch/issues">GitHub Issues</a>。建议提供版本、操作系统、Python 版本、客户端协议、上游协议、最小复现步骤以及已脱敏的日志。不要提交真实代理密码、访问令牌或私有地址。</p>
+  <h2 id="report">报告问题</h2><p>请前往 <a href="https://github.com/kder/PyProxySwitch/issues">GitHub Issues</a>。建议提供版本、操作系统、Python 版本、客户端协议、上游协议、最小复现步骤以及已脱敏的日志。不要提交真实代理密码、访问令牌或私有地址。</p>
 </article>
 <aside class="toc"><strong>本页目录</strong><a href="#checks">快速检查</a><a href="#common">常见问题</a><a href="#report">报告问题</a></aside>
 </main>
