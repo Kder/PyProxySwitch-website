@@ -2,26 +2,27 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="PyProxySwitch 安装、启动、代理添加和托盘切换指南。">
+  <meta name="description" content="PyProxySwitch 安装、卸载、便携模式、代理添加和托盘切换指南。">
   <title>快速开始与日常使用 — PyProxySwitch</title><link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-<header class="site-header"><nav class="nav" aria-label="主导航"><a class="brand" href="../index.html"><img src="../images/PyProxySwitch-Logo.png" alt=""><span>PyProxySwitch</span></a><div class="nav-links"><a href="../index.html">首页</a><a href="../download.html">下载</a><a href="../documentation.html" aria-current="page">文档</a><a href="../changelog.html">更新记录</a><a href="../screenshot.html">界面</a><a href="../support.html">支持</a></div></nav><div class="hero compact"><h1>快速开始与日常使用</h1><p>从源代码安装并让第一个应用通过 PyProxySwitch 连接网络。</p></div></header>
+<header class="site-header"><nav class="nav" aria-label="主导航"><a class="brand" href="../index.html"><img src="../images/PyProxySwitch-Logo.png" alt=""><span>PyProxySwitch</span></a><div class="nav-links"><a href="../index.html">首页</a><a href="../download.html">下载</a><a href="../documentation.html" aria-current="page">文档</a><a href="../changelog.html">更新记录</a><a href="../screenshot.html">界面</a><a href="../support.html">支持</a></div></nav><div class="hero compact"><h1>快速开始与日常使用</h1><p>安装、启动、配置代理、便携使用以及完整卸载。</p></div></header>
 <main class="page layout">
   <article class="content">
     <h2 id="install">1. 安装</h2>
-    <p>需要 Python 3.10 或更高版本。建议在虚拟环境中安装：</p>
-    <pre><code>python -m venv .venv
-# Windows PowerShell
-.venv\Scripts\Activate.ps1
-python -m pip install -e .</code></pre>
-    <p>也可以直接安装项目目录：<code>python -m pip install .</code>。安装会自动拉取 PySide6 与 platformdirs。</p>
+    <p>源代码版本需要 Python 3.11 或更高版本。可以直接从 PyPI 安装：</p>
+    <pre><code>pip install PyProxySwitch</code></pre>
+    <p>推荐使用 <code>pipx</code> 创建隔离环境，同时让命令全局可用：</p>
+    <pre><code>pipx install PyProxySwitch</code></pre>
+    <p>也可以直接安装 Git 仓库：</p>
+    <pre><code>pip install git+https://github.com/Kder/PyProxySwitch.git</code></pre>
+    <p>安装会自动拉取 PySide6 与 platformdirs。</p>
 
     <h2 id="start">2. 启动</h2>
-    <p>在源码目录运行以下任一种命令：</p>
+    <p>安装后运行 <code>pyproxyswitch</code> 启动图形界面，或使用 <code>pyproxyswitch-cli</code> 命令入口。源码目录也可以直接运行：</p>
     <pre><code>python PyProxySwitch.py
 python -m pyproxyswitch</code></pre>
-    <p>完成安装后也可以运行 <code>pyproxyswitch</code>。首次启动会在当前用户配置目录创建 <code>PPS.conf</code> 和 <code>proxy.txt</code>。</p>
+    <p>首次启动会在当前用户配置目录创建 <code>PPS.conf</code> 和 <code>proxy.txt</code>，不会写入 site-packages。</p>
 
     <h2 id="client">3. 配置网络应用</h2>
     <p>把应用的 HTTP/HTTPS 代理或 SOCKS 代理设置为：</p>
@@ -31,15 +32,36 @@ python -m pyproxyswitch</code></pre>
 
     <h2 id="add">4. 添加上游代理</h2>
     <p>双击托盘图标，或右击后选择“设置”。在表格中添加代理名称、地址、端口、协议以及可选认证信息。支持的上游类型为 <code>HTTP</code>、<code>SOCKS4</code> 和 <code>SOCKS5</code>。</p>
-    <p>批量编辑时每行一个代理：</p>
-    <pre><code>office 192.0.2.10:8080
-secure 198.51.100.8:3128 user:pass HTTP
-socks 203.0.113.5:1080 SOCKS5</code></pre>
-    <p>用户名密码与代理类型均可省略；省略类型时默认为 HTTP。名称或字段含空格时可使用 shell 风格引号。以 <code>#</code> 开头的行会作为注释忽略。</p>
+    <p>也可以直接编辑当前用户配置目录中的 UTF-8 <code>proxy.txt</code>。每行格式为“代理名称 代理地址:端口 用户名:密码 代理类型”：</p>
+    <pre><code>test1 test1.com:8080
+test2 test2.com:8080 user:pass
+test3 1.2.3.4:80
+socks_proxy socksproxy.com:3128 SOCKS5</code></pre>
+    <p>认证信息和代理类型均可省略；省略类型时默认为 HTTP。代理列表在运行时直接读取，不再生成第三方后端的配置文件。</p>
 
     <h2 id="switch">5. 切换路由</h2>
     <p>右击系统托盘图标并选择上游。选择 <code>NoProxy</code> 表示直接连接目标，不经过上游代理。</p>
     <div class="callout"><p>上游切换不重启本地端口。切换时已经建立的连接继续使用原上游；此后建立的新连接使用新上游。因此测试切换结果时，请新开连接或重新加载应用。</p></div>
+    <p>为避免意外成为局域网公开代理，默认只监听 <code>127.0.0.1</code>。确需调整时，在 <code>PPS.conf</code> 中显式设置 <code>LOCAL_ADDRESS</code>，并同时配置适当的防火墙和访问边界。</p>
+
+    <h2 id="portable">6. 便携模式</h2>
+    <p>便携模式把配置和日志保存在程序目录中，不向系统用户目录写入应用数据。Windows 单目录版解压后即可运行；包内的 <code>portable.ini</code> 会让配置写入 <code>config/</code>、日志写入 <code>logs/</code>。删除该标记即可恢复系统用户目录。</p>
+    <p>源码、pip 和 exe 运行方式都可将环境变量 <code>PYPROXYSWITCH_HOME</code> 指向便携目录。路径优先级为：</p>
+    <pre><code>PYPROXYSWITCH_HOME &gt; portable.ini（仅冻结程序） &gt; 系统用户目录</code></pre>
+    <p>维护者可运行 <code>python tools/build_nuitka.py</code> 生成 Windows 便携 zip；编译中间文件写入 <code>build/nuitka/</code>，最终目录和 zip 写入 <code>release/</code>。</p>
+
+    <h2 id="uninstall">7. 卸载与数据清理</h2>
+    <pre><code>pip uninstall PyProxySwitch
+# 使用 pipx 安装时：
+pipx uninstall PyProxySwitch</code></pre>
+    <p>卸载命令只移除程序和命令入口，按 Python 应用惯例保留用户配置与日志。需要彻底删除时，再手动清理：</p>
+    <ul>
+      <li>Windows 配置：<code>%APPDATA%\Kder\PyProxySwitch</code></li>
+      <li>Windows 日志：<code>%LOCALAPPDATA%\Kder\PyProxySwitch</code>，或 <code>PPS.conf</code> 中 <code>LOG_PATH</code> 指定的目录</li>
+      <li>Linux：<code>~/.config/PyProxySwitch</code> 与 <code>~/.local/state/PyProxySwitch/log</code></li>
+      <li>macOS：<code>~/Library/Application Support/PyProxySwitch</code> 与 <code>~/Library/Logs/PyProxySwitch</code></li>
+    </ul>
+    <p>通过 <code>pip</code> 安装时，PySide6、platformdirs 等依赖也会保留，不再需要时请另行卸载。便携版只需删除程序文件夹。</p>
 
     <h2 id="cli">命令行选项</h2>
     <pre><code>pyproxyswitch --version
@@ -49,7 +71,7 @@ pyproxyswitch --log-level DEBUG</code></pre>
     <h2 id="stop">退出</h2>
     <p>从托盘菜单选择“退出”。程序会停止接受新连接，并妥善结束本地代理服务。关闭设置窗口不会退出托盘程序。</p>
   </article>
-  <aside class="toc"><strong>本页目录</strong><a href="#install">安装</a><a href="#start">启动</a><a href="#client">配置应用</a><a href="#add">添加代理</a><a href="#switch">切换路由</a><a href="#cli">命令行</a><a href="#stop">退出</a></aside>
+  <aside class="toc"><strong>本页目录</strong><a href="#install">安装</a><a href="#start">启动</a><a href="#client">配置应用</a><a href="#add">添加代理</a><a href="#switch">切换路由</a><a href="#portable">便携模式</a><a href="#uninstall">卸载</a><a href="#cli">命令行</a><a href="#stop">退出</a></aside>
 </main>
 <footer class="site-footer"><div class="inner"><p>下一步：<a href="customization.html">配置与高级说明</a></p><p><a href="../documentation.html">返回文档</a></p></div></footer>
 </body>
