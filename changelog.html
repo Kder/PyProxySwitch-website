@@ -1,22 +1,59 @@
 <!doctype html>
 <html lang="zh-CN">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="PyProxySwitch 从 0.9 到 4.0.1 的版本更新记录。"><title>版本更新记录 — PyProxySwitch</title><link rel="stylesheet" href="css/style.css"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="PyProxySwitch 从 0.9.0 到 4.0.2 的版本更新记录。"><title>版本更新记录 — PyProxySwitch</title><link rel="stylesheet" href="css/style.css"></head>
 <body>
 <header class="site-header"><nav class="nav" aria-label="主导航"><a class="brand" href="index.html"><img src="images/PyProxySwitch-Logo.png" alt=""><span>PyProxySwitch</span></a><div class="nav-links"><a href="index.html">首页</a><a href="download.html">下载</a><a href="documentation.html">文档</a><a href="changelog.html" aria-current="page">更新记录</a><a href="screenshot.html">界面</a><a href="support.html">支持</a></div></nav><div class="hero compact"><h1>版本更新记录</h1><p>重点记录架构、兼容性与用户可见行为变化。</p></div></header>
 <main class="page layout">
 <article class="content">
-  <section class="release" id="v401"><h2>4.0.1</h2><time datetime="2026-07-18">2026-07-18</time><ul><li>清理旧版第三方二进制、后端配置生成器和过时测试。</li><li>统一将 <code>PPS.conf</code> 与 <code>proxy.txt</code> 放入当前用户配置目录，日志使用当前用户日志目录。</li><li>补强代理生命周期、协议解析、认证校验、原子持久化、监听回退和连接半关闭处理。</li><li>增加跨平台 UI 与翻译生成工具；CI 测试覆盖 Windows、Linux、macOS 和 Python 3.11–3.14。</li></ul></section>
-  <section class="release" id="v400"><h2>4.0.0</h2><time datetime="2026-07-17">2026-07-17</time><ul><li>使用 Python 标准库重写本地 HTTP/SOCKS 代理核心。</li><li>一个端口自动识别 HTTP、SOCKS4/SOCKS4a 与 SOCKS5 客户端。</li><li>支持 HTTP、SOCKS4、SOCKS5 上游及 NoProxy 直连，支持 HTTP Basic 与 SOCKS5 用户名/密码认证。</li><li>实现原子上游热切换，不再为切换代理重启外部进程或本地监听器。</li><li>移除运行时对 3proxy、polipo 与 IP Relay 的依赖。</li></ul></section>
-  <section class="release" id="v390"><h2>3.9.0</h2><time>2026</time><p>重构用户界面，改进配置管理、日志、自定义路径和命令行参数支持。</p></section>
+  <section class="release" id="v402"><h2>4.0.2</h2><time datetime="2026-07-25">2026-07-25</time><p>完善版本和发布自动化。</p><ul><li>以 Git tag 作为唯一版本源，由 setuptools-scm 自动生成运行时版本。</li><li>发布工作流在上传 PyPI 前校验 wheel 与 sdist 的版本元数据。</li><li>规范 Nuitka 输出目录，dist 仅保留 wheel 和 sdist。</li><li>修复 Python 3.14 下 Windows Proactor 关闭竞态。</li></ul></section>
+  <section class="release" id="v401"><h2>4.0.1</h2><time datetime="2026-07-18">2026-07-18</time><p>清理旧代理后端和二进制遗留，将配置与日志迁移到正确的用户目录，并补强代理生命周期边界。</p><ul><li>清理旧版第三方二进制、后端配置生成器和过时测试。</li><li>统一将 PPS.conf 与 proxy.txt 放入当前用户配置目录，日志使用当前用户日志目录。</li><li>补强协议解析、认证校验、原子持久化、监听回退和连接半关闭处理。</li><li>增加跨平台 UI 与翻译生成工具及 Python 3.11–3.14 CI。</li></ul></section>
+  <section class="release" id="v400"><h2>4.0.0</h2><time datetime="2026-07-17">2026-07-17</time><p>使用 Python 标准库重写本地 HTTP/SOCKS 代理核心，实现无需重启监听器的上游热切换。</p><ul><li>一个端口自动识别 HTTP、SOCKS4/SOCKS4a 与 SOCKS5 客户端。</li><li>支持 HTTP、SOCKS4、SOCKS5 上游及 NoProxy 直连。</li><li>支持 HTTP Basic 与 SOCKS5 用户名/密码认证。</li><li>移除运行时对 3proxy、polipo 与 IP Relay 的依赖。</li></ul></section>
+  <section class="release" id="v390"><h2>3.9.0</h2><p>重构用户界面，改进配置管理、日志、自定义路径和命令行参数支持。</p></section>
   <section class="release" id="v380"><h2>3.8.0</h2><time datetime="2026-03-17">2026-03-17</time><p>重构代码，改进进程处理、异常处理和日志功能。</p></section>
-  <section class="release" id="v370"><h2>3.7</h2><time datetime="2026-03-09">2026-03-09</time><p>图形界面迁移至 PySide6。</p></section>
-  <section class="release" id="v360"><h2>3.6</h2><time datetime="2026-03-08">2026-03-08</time><p>新增严格的代理参数验证，完成从 PyQt4 到现代 Qt 绑定的迁移准备，重构配置并移除过时构建脚本。</p></section>
-  <section class="release" id="legacy"><h2>3.5.2–3.0</h2><time>2011</time><p>围绕 Windows 启动、中文路径、图形化批量代理管理、配置格式、托盘菜单和国际化持续修复与重构。</p></section>
-  <section class="release"><h2>2.x</h2><time>2010</time><p>迁移至 Python 3 与 PyQt，加入批量管理、国际化和多种运行后端支持。</p></section>
-  <section class="release"><h2>1.x / 0.9.x</h2><time>2009–2010</time><p>项目创立；逐步加入配置持久化、中文界面、认证代理、多平台兼容及 3proxy、polipo、IP Relay 后端。</p></section>
-  <p class="muted">早期版本的逐条历史保留在项目仓库的 README 与 Git 提交记录中。这里优先展示对当前用户仍有参考价值的变化。</p>
+  <section class="release" id="v37"><h2>3.7</h2><time datetime="2026-03-09">2026-03-09</time><p>图形界面迁移至 PySide6。</p></section>
+  <section class="release" id="v36"><h2>3.6</h2><time datetime="2026-03-08">2026-03-08</time><p>新增严格的代理参数验证，推进现代 Qt 迁移，重构配置并移除过时构建脚本。</p></section>
+  <section class="release" id="v352"><h2>3.5.2</h2><time datetime="2011-03-26">2011-03-26</time><p>修复 Windows 启动时找不到模块、Python 3.2 输入兼容和路径处理问题。</p></section>
+  <section class="release" id="v351"><h2>3.5.1</h2><p>移除 Windows 版 3proxy，完善中文路径支持并修复 IP Relay 启动问题。</p></section>
+  <section class="release" id="v35"><h2>3.5</h2><time datetime="2011-03-02">2011-03-02</time><p>增加图形化批量代理管理，改用 tableView，并重构异常处理和界面布局。</p></section>
+  <section class="release" id="v340"><h2>3.4.0</h2><time datetime="2011-02-25">2011-02-25</time><p>改进配置结构，直接使用 proxy.txt，增加输入验证并修复重复配置对话框。</p></section>
+  <section class="release" id="v332"><h2>3.3.2</h2><time datetime="2011-02-24">2011-02-24</time><p>修复托盘右键菜单，更新 README，并优化菜单刷新时机。</p></section>
+  <section class="release" id="v331"><h2>3.3.1</h2><p>更新配置文件结构，增加 PPS.conf 示例并完善中文支持。</p></section>
+  <section class="release" id="v330"><h2>3.3.0</h2><time datetime="2011-02-21">2011-02-21</time><p>重构代码并移除大部分不必要的全局变量。</p></section>
+  <section class="release" id="v321"><h2>3.2.1</h2><time datetime="2011-02-20">2011-02-20</time><p>改用 JSON 配置，合并 GUI 配置代码并完善国际化。</p></section>
+  <section class="release" id="v312"><h2>3.1.2</h2><time datetime="2011-02-19">2011-02-19</time><p>增加图形界面配置工具，完善国际化并改进架构。</p></section>
+  <section class="release" id="v211"><h2>2.1.1</h2><p>改进批量添加代理流程，移除过时批处理脚本并重构配置工具。</p></section>
+  <section class="release" id="v210"><h2>2.1.0</h2><p>增加 Python 2.7 支持，同时兼容 Python 3.1 与 PyQt 4.7。</p></section>
+  <section class="release" id="v20"><h2>2.0</h2><p>里程碑版本：迁移至 Python 3.x 和 PyQt。</p></section>
+  <section class="release" id="v111"><h2>1.1.1</h2><time datetime="2010-08-07">2010-08-07</time><p>调整 Windows 目录结构，修复中文路径启动问题并改用 cx_Freeze。</p></section>
+  <section class="release" id="v110"><h2>1.1.0</h2><time datetime="2010-08-05">2010-08-05</time><p>更新 polipo 并修复启动时未自动运行的问题。</p></section>
+  <section class="release" id="v109"><h2>1.0.9</h2><time datetime="2010-04-15">2010-04-15</time><p>从 Windows 包移除 3proxy，并将 polipo 设为默认后端。</p></section>
+  <section class="release" id="v108"><h2>1.0.8</h2><p>统一文件编码为 UTF-8，增强中文支持。</p></section>
+  <section class="release" id="v107"><h2>1.0.7</h2><p>支持需要认证的代理。</p></section>
+  <section class="release" id="v106"><h2>1.0.6</h2><p>修复 IP Relay 模式无法启动的问题。</p></section>
+  <section class="release" id="v105"><h2>1.0.5</h2><p>修复 Linux 平台问题。</p></section>
+  <section class="release" id="v103"><h2>1.0.3</h2><time datetime="2009-10-15">2009-10-15</time><p>改进启动方式、隐藏控制台窗口并精简代码。</p></section>
+  <section class="release" id="v102"><h2>1.0.2</h2><time datetime="2009-10-06">2009-10-06</time><p>改进 Windows 控制台隐藏并修复 3proxy 配置错误。</p></section>
+  <section class="release" id="v101"><h2>1.0.1</h2><time datetime="2009-09-26">2009-09-26</time><p>代理名称支持中文。</p></section>
+  <section class="release" id="v10"><h2>1.0</h2><time datetime="2009-09-25">2009-09-25</time><p>里程碑版本：在 Windows 上实现批量添加和删除代理。</p></section>
+  <section class="release" id="v0999"><h2>0.9.9.9</h2><time datetime="2009-09-24">2009-09-24</time><p>修复多项问题并改进程序目录结构。</p></section>
+  <section class="release" id="v0998"><h2>0.9.9.8</h2><time datetime="2009-09-23">2009-09-23</time><p>新增命令行代理配置工具。</p></section>
+  <section class="release" id="v0997"><h2>0.9.9.7</h2><time datetime="2009-09-22">2009-09-22</time><p>修复 Windows 版读取配置文件的问题。</p></section>
+  <section class="release" id="v0996"><h2>0.9.9.6</h2><time datetime="2009-09-20">2009-09-20</time><p>初步实现中英文界面切换。</p></section>
+  <section class="release" id="v0995"><h2>0.9.9.5</h2><time datetime="2009-09-16">2009-09-16</time><p>修复 py2exe 构建问题并进行多项小改进。</p></section>
+  <section class="release" id="v0993"><h2>0.9.9.3</h2><time datetime="2009-09-12">2009-09-12</time><p>重构代码并加入 polipo Linux 二进制。</p></section>
+  <section class="release" id="v0991"><h2>0.9.9.1</h2><p>增加 polipo 支持。</p></section>
+  <section class="release" id="v099"><h2>0.9.9</h2><p>修复问题并提高 Arch Linux、Slackware 和 Windows XP 兼容性。</p></section>
+  <section class="release" id="v098"><h2>0.9.8</h2><p>修复 Linux Python 2.6 之前版本的兼容问题。</p></section>
+  <section class="release" id="v097"><h2>0.9.7</h2><p>使用 Python 文件作为可扩展配置格式。</p></section>
+  <section class="release" id="v096"><h2>0.9.6</h2><p>改进配置文件结构及其读写逻辑。</p></section>
+  <section class="release" id="v095"><h2>0.9.5</h2><p>更名为 PyProxySwitch，并同时支持 3proxy 和 IP Relay。</p></section>
+  <section class="release" id="v093"><h2>0.9.3</h2><p>重构并增加平台相关代码。</p></section>
+  <section class="release" id="v092"><h2>0.9.2</h2><p>支持读取配置、添加代理和自动保存设置。</p></section>
+  <section class="release" id="v091"><h2>0.9.1</h2><p>改进数据结构并精简代码。</p></section>
+  <section class="release" id="v090"><h2>0.9.0</h2><time datetime="2009-08-20">2009-08-20</time><p>解决 CreatePopupMenu 问题。</p></section>
+  <p class="muted">本页由主仓库的 <code>releases.toml</code> 自动生成，请勿直接修改。</p>
 </article>
-<aside class="toc"><strong>版本</strong><a href="#v401">4.0.1</a><a href="#v400">4.0.0</a><a href="#v390">3.9.0</a><a href="#v380">3.8.0</a><a href="#v370">3.7</a><a href="#v360">3.6</a><a href="#legacy">历史版本</a></aside>
+<aside class="toc"><strong>版本</strong><a href="#v402">4.0.2</a><a href="#v401">4.0.1</a><a href="#v400">4.0.0</a><a href="#v390">3.9.0</a><a href="#v380">3.8.0</a><a href="#v37">3.7</a><a href="#v36">3.6</a><a href="#v352">3.5.2</a><a href="#v351">3.5.1</a><a href="#v35">3.5</a><a href="#v340">更早版本</a></aside>
 </main>
-<footer class="site-footer"><div class="inner"><p>当前版本 4.0.1</p><p><a href="https://github.com/kder/PyProxySwitch/commits/master/">完整提交历史</a></p></div></footer>
+<footer class="site-footer"><div class="inner"><p>当前版本 4.0.2</p><p><a href="https://github.com/kder/PyProxySwitch/commits/master/">完整提交历史</a></p></div></footer>
 </body></html>

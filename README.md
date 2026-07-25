@@ -1,7 +1,8 @@
 # PyProxySwitch website
 
-This directory is the static website for PyProxySwitch and is an independent
-local Git repository. It intentionally has no remote.
+This directory is the static website for PyProxySwitch. It is an independent
+Git repository with its own remote and is consumed by the main repository as
+the `htdocs` submodule.
 
 ## Structure
 
@@ -14,10 +15,20 @@ local Git repository. It intentionally has no remote.
 
 ## Validation
 
-Run the local link and metadata check before committing:
+`changelog.html`, `news.html`, and current release values in other pages are
+generated from the parent repository's `releases.toml`. Update them from the
+parent checkout before editing or committing this submodule:
 
 ```powershell
-D:\apps\python312\python.exe .\tools\validate_site.py
+uv run --python <system-python-3.14> python tools/sync_release_docs.py --write
+uv run --python <system-python-3.14> python tools/sync_release_docs.py --check
+```
+
+Do not edit generated release sections directly. Run the local link and
+metadata check before committing:
+
+```powershell
+uv run --python <system-python-3.14> python .\htdocs\tools\validate_site.py
 ```
 
 The validator does not make network requests. External project links should be
