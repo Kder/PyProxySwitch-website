@@ -57,7 +57,7 @@ pipx uninstall PyProxySwitch</code></pre>
     <p>卸载命令只移除程序和命令入口，按 Python 应用惯例保留用户配置与日志。需要彻底删除时，再手动清理：</p>
     <ul>
       <li>Windows 配置：<code>%APPDATA%\Kder\PyProxySwitch</code></li>
-      <li>Windows 日志：<code>%LOCALAPPDATA%\Kder\PyProxySwitch</code>，或 <code>PPS.conf</code> 中 <code>LOG_PATH</code> 指定的目录</li>
+      <li>Windows 日志：<code>%LOCALAPPDATA%\Kder\PyProxySwitch\Logs</code>，或 <code>PPS.conf</code> 中 <code>LOG_PATH</code> 指定的目录</li>
       <li>Linux：<code>~/.config/PyProxySwitch</code> 与 <code>~/.local/state/PyProxySwitch/log</code></li>
       <li>macOS：<code>~/Library/Application Support/PyProxySwitch</code> 与 <code>~/Library/Logs/PyProxySwitch</code></li>
     </ul>
