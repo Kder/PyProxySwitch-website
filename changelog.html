@@ -1,10 +1,11 @@
 <!doctype html>
 <html lang="zh-CN">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="PyProxySwitch 从 0.9.0 到 4.0.3 的版本更新记录。"><title>版本更新记录 — PyProxySwitch</title><link rel="stylesheet" href="css/style.css"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="PyProxySwitch 从 0.9.0 到 4.0.4 的版本更新记录。"><title>版本更新记录 — PyProxySwitch</title><link rel="stylesheet" href="css/style.css"></head>
 <body>
 <header class="site-header"><nav class="nav" aria-label="主导航"><a class="brand" href="index.html"><img src="images/PyProxySwitch-Logo.png" alt=""><span>PyProxySwitch</span></a><div class="nav-links"><a href="index.html">首页</a><a href="download.html">下载</a><a href="documentation.html">文档</a><a href="changelog.html" aria-current="page">更新记录</a><a href="screenshot.html">界面</a><a href="support.html">支持</a></div></nav><div class="hero compact"><h1>版本更新记录</h1><p>重点记录架构、兼容性与用户可见行为变化。</p></div></header>
 <main class="page layout">
 <article class="content">
+  <section class="release" id="v404"><h2>4.0.4</h2><time datetime="2026-07-27">2026-07-27</time><p>强化原生代理协议处理和双语错误体系，并完善安全、可复现的发布自动化。</p><ul><li>严格校验 HTTP 请求与响应报文边界、分块编码、协议升级和 CONNECT 隧道，并补强超时、连接上限、目标策略与关闭流程。</li><li>为代理校验与运行时错误引入稳定错误码和结构化参数，在 GUI 与 CLI 边界统一中英文展示。</li><li>修复代理认证编辑和监听器重新配置的边界情况，并使 Nuitka 构建版本直接来源于 Git。</li><li>自动编排发布准备与发布操作，校验制品和 GitHub Tests，并支持签名标签的安全重试与一致复用。</li><li>新增标签触发的 GitHub Release 制品流程，收紧 CI 与 SourceForge 镜像配置，整理 Nuitka 构建依赖和维护文档。</li></ul></section>
   <section class="release" id="v403"><h2>4.0.3</h2><time datetime="2026-07-25">2026-07-25</time><p>完善网站子模块、发布文档和 Windows 可执行版国际化。</p><ul><li>将 htdocs 配置为独立网站子模块，并同步最新中英文使用文档。</li><li>以 releases.toml 自动生成 CHANGELOG 和网站更新内容，并在 CI 中校验发布标签。</li><li>修正项目仓库与问题反馈链接，将维护者发布流程移至 RELEASING.md。</li><li>修复 Nuitka 的 Qt 翻译目录，使 exe 标准按钮正确显示中文。</li></ul></section>
   <section class="release" id="v402"><h2>4.0.2</h2><time datetime="2026-07-25">2026-07-25</time><p>完善版本和发布自动化。</p><ul><li>以 Git tag 作为唯一版本源，由 setuptools-scm 自动生成运行时版本。</li><li>发布工作流在上传 PyPI 前校验 wheel 与 sdist 的版本元数据。</li><li>规范 Nuitka 输出目录，dist 仅保留 wheel 和 sdist。</li><li>修复 Python 3.14 下 Windows Proactor 关闭竞态。</li></ul></section>
   <section class="release" id="v401"><h2>4.0.1</h2><time datetime="2026-07-18">2026-07-18</time><p>清理旧代理后端和二进制遗留，将配置与日志迁移到正确的用户目录，并补强代理生命周期边界。</p><ul><li>清理旧版第三方二进制、后端配置生成器和过时测试。</li><li>统一将 PPS.conf 与 proxy.txt 放入当前用户配置目录，日志使用当前用户日志目录。</li><li>补强协议解析、认证校验、原子持久化、监听回退和连接半关闭处理。</li><li>增加跨平台 UI 与翻译生成工具及 Python 3.11–3.14 CI。</li></ul></section>
@@ -14,8 +15,8 @@
   <section class="release" id="v37"><h2>3.7</h2><time datetime="2026-03-09">2026-03-09</time><p>图形界面迁移至 PySide6。</p></section>
   <section class="release" id="v36"><h2>3.6</h2><time datetime="2026-03-08">2026-03-08</time><p>新增严格的代理参数验证，推进现代 Qt 迁移，重构配置并移除过时构建脚本。</p></section>
   <section class="release" id="v352"><h2>3.5.2</h2><time datetime="2011-03-26">2011-03-26</time><p>修复 Windows 启动时找不到模块、Python 3.2 输入兼容和路径处理问题。</p></section>
-  <section class="release" id="v351"><h2>3.5.1</h2><p>移除 Windows 版 3proxy，完善中文路径支持并修复 IP Relay 启动问题。</p></section>
   <span id="legacy"></span>
+  <section class="release" id="v351"><h2>3.5.1</h2><p>移除 Windows 版 3proxy，完善中文路径支持并修复 IP Relay 启动问题。</p></section>
   <section class="release" id="v35"><h2>3.5</h2><time datetime="2011-03-02">2011-03-02</time><p>增加图形化批量代理管理，改用 tableView，并重构异常处理和界面布局。</p></section>
   <section class="release" id="v340"><h2>3.4.0</h2><time datetime="2011-02-25">2011-02-25</time><p>改进配置结构，直接使用 proxy.txt，增加输入验证并修复重复配置对话框。</p></section>
   <section class="release" id="v332"><h2>3.3.2</h2><time datetime="2011-02-24">2011-02-24</time><p>修复托盘右键菜单，更新 README，并优化菜单刷新时机。</p></section>
@@ -55,7 +56,7 @@
   <section class="release" id="v090"><h2>0.9.0</h2><time datetime="2009-08-20">2009-08-20</time><p>解决 CreatePopupMenu 问题。</p></section>
   <p class="muted">本页由主仓库的 <code>releases.toml</code> 自动生成，请勿直接修改。</p>
 </article>
-<aside class="toc"><strong>版本</strong><a href="#v403">4.0.3</a><a href="#v402">4.0.2</a><a href="#v401">4.0.1</a><a href="#v400">4.0.0</a><a href="#v390">3.9.0</a><a href="#v380">3.8.0</a><a href="#v37">3.7</a><a href="#v36">3.6</a><a href="#v352">3.5.2</a><a href="#v351">3.5.1</a><a href="#v35">更早版本</a></aside>
+<aside class="toc"><strong>版本</strong><a href="#v404">4.0.4</a><a href="#v403">4.0.3</a><a href="#v402">4.0.2</a><a href="#v401">4.0.1</a><a href="#v400">4.0.0</a><a href="#v390">3.9.0</a><a href="#v380">3.8.0</a><a href="#v37">3.7</a><a href="#v36">3.6</a><a href="#v352">3.5.2</a><a href="#v351">更早版本</a></aside>
 </main>
-<footer class="site-footer"><div class="inner"><p>当前版本 4.0.3</p><p><a href="https://github.com/kder/PyProxySwitch/commits/master/">完整提交历史</a></p></div></footer>
+<footer class="site-footer"><div class="inner"><p>当前版本 4.0.4</p><p><a href="https://github.com/kder/PyProxySwitch/commits/master/">完整提交历史</a></p></div></footer>
 </body></html>
