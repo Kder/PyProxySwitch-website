@@ -48,7 +48,7 @@ socks_proxy socksproxy.com:3128 SOCKS5</code></pre>
     <p>便携模式把配置和日志保存在程序目录中，不向系统用户目录写入应用数据。Windows 单目录版解压后即可运行；包内的 <code>portable.ini</code> 会让配置写入 <code>config/</code>、日志写入 <code>logs/</code>。删除该标记即可恢复系统用户目录。</p>
     <p>源码、pip 和 exe 运行方式都可将环境变量 <code>PYPROXYSWITCH_HOME</code> 指向便携目录。路径优先级为：</p>
     <pre><code>PYPROXYSWITCH_HOME &gt; portable.ini（仅冻结程序） &gt; 系统用户目录</code></pre>
-    <p>维护者可运行 <code>uv run --group build python tools/build_nuitka.py</code>；uv 会按项目的 <code>build</code> 依赖组安装 Nuitka 并生成 Windows 便携 zip。编译中间文件写入 <code>build/nuitka/</code>，最终目录和 zip 写入 <code>release/</code>。</p>
+    <p>维护者可运行 <code>uv run --group build python tools/build_nuitka.py</code>；uv 会按项目的 <code>build</code> 依赖组安装 Nuitka（以及 Linux 的 <code>patchelf</code>）并生成当前平台的便携 zip。Linux 还需要与构建解释器匹配的 Python 开发头文件；Windows 下默认为单目录 exe 版。编译中间文件写入 <code>build/nuitka/</code>，最终目录和 zip 写入 <code>release/</code>。</p>
 
     <h2 id="uninstall">7. 卸载与数据清理</h2>
     <pre><code>pip uninstall PyProxySwitch
@@ -64,8 +64,8 @@ pipx uninstall PyProxySwitch</code></pre>
     <p>通过 <code>pip</code> 安装时，PySide6、platformdirs 等依赖也会保留，不再需要时请另行卸载。便携版只需删除程序文件夹。</p>
 
     <h2 id="cli">命令行选项</h2>
-    <pre><code>pyproxyswitch --version
-pyproxyswitch --log-level DEBUG</code></pre>
+    <pre><code>pyproxyswitch-cli --version
+pyproxyswitch-cli --log-level DEBUG</code></pre>
     <p><code>--log-level</code> 可选 <code>DEBUG</code>、<code>INFO</code>、<code>WARNING</code> 或 <code>ERROR</code>，用于覆盖本次启动的控制台日志级别。</p>
 
     <h2 id="stop">退出</h2>

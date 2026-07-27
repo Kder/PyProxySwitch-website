@@ -5,7 +5,7 @@
 <header class="site-header"><nav class="nav" aria-label="主导航"><a class="brand" href="index.html"><img src="images/PyProxySwitch-Logo.png" alt=""><span>PyProxySwitch</span></a><div class="nav-links"><a href="index.html">首页</a><a href="download.html">下载</a><a href="documentation.html">文档</a><a href="changelog.html">更新记录</a><a href="screenshot.html">界面</a><a href="support.html" aria-current="page">支持</a></div></nav><div class="hero compact"><h1>帮助与支持</h1><p>先从日志和连接边界定位问题；确认是缺陷后，请附上可复现信息提交 GitHub Issue。</p></div></header>
 <main class="page layout">
 <article class="content">
-  <h2 id="checks">快速检查</h2><ol><li>确认托盘中已经选择正确上游，或选择 <code>NoProxy</code> 测试直连。</li><li>确认应用连接的是 <code>127.0.0.1:8888</code>（或你配置的本地端口），而不是上游端口。</li><li>切换上游后建立一个新连接；已有连接不会在中途改道。</li><li>确认本地端口未被其他程序占用，防火墙未阻止 Python/PyProxySwitch。</li><li>用 <code>pyproxyswitch --log-level DEBUG</code> 启动并查看 <code>PyProxySwitch.log</code>。</li></ol>
+  <h2 id="checks">快速检查</h2><ol><li>确认托盘中已经选择正确上游，或选择 <code>NoProxy</code> 测试直连。</li><li>确认应用连接的是 <code>127.0.0.1:8888</code>（或你配置的本地端口），而不是上游端口。</li><li>切换上游后建立一个新连接；已有连接不会在中途改道。</li><li>确认本地端口未被其他程序占用，防火墙未阻止 Python/PyProxySwitch。</li><li>用 <code>pyproxyswitch-cli --log-level DEBUG</code> 启动并查看 <code>PyProxySwitch.log</code>。</li></ol>
   <h2 id="common">常见问题</h2>
   <h3>浏览器显示代理连接失败</h3><p>检查 PyProxySwitch 是否仍在托盘运行、监听端口是否与浏览器一致。若刚修改端口，确保设置保存成功且新端口可用。</p>
   <h3>HTTP 可用但某个协议不可用</h3><p>确认应用选择了正确的客户端协议。PyProxySwitch 本地入口虽可自动识别协议，但应用发出的握手仍必须符合 HTTP、SOCKS4/SOCKS4a 或 SOCKS5。</p>
