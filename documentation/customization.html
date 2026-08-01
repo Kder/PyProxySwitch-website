@@ -27,8 +27,8 @@
   "SHOW_WELCOME": 0
 }</code></pre>
     <table><thead><tr><th>配置项</th><th>说明</th></tr></thead><tbody>
-      <tr><td><code>LOCAL_ADDRESS</code></td><td>本地监听地址，默认为仅本机可访问的 <code>127.0.0.1</code></td></tr>
-      <tr><td><code>LOCAL_PORT</code></td><td>本地入口端口，范围 1–65535；修改端口需要重新绑定监听套接字</td></tr>
+      <tr><td><code>LOCAL_ADDRESS</code></td><td>本地监听地址；应用仅接受 <code>127.0.0.1</code>、<code>::1</code> 等回环地址</td></tr>
+      <tr><td><code>LOCAL_PORT</code></td><td>本地入口端口，必须为 1–65535 的整数；修改端口需要重新绑定监听套接字</td></tr>
       <tr><td><code>CONNECT_TIMEOUT</code></td><td>建立目标或上游连接的超时秒数，必须大于 0</td></tr>
       <tr><td><code>DEFAULT_ITEM</code> / <code>LAST_ITEM</code></td><td>默认选择和上次选择的代理名称</td></tr>
       <tr><td><code>LANG</code></td><td><code>zh_CN</code> 或 <code>en</code></td></tr>
@@ -40,19 +40,20 @@
     <pre><code># name address:port [username:password] [HTTP|SOCKS4|SOCKS5]
 home proxy.example.com:8080
 auth proxy.example.com:3128 alice:secret HTTP
-socks socks.example.com:1080 SOCKS5</code></pre>
-    <ul><li>代理名称必须唯一，且不能使用 <code>NoProxy</code>、<code>Default</code>、<code>System</code> 或 <code>None</code> 等保留名。</li><li>端口必须为 1–65535；无效行会被跳过并写入警告日志。</li><li>SOCKS5 认证必须同时提供用户名和密码，每项 UTF-8 编码不超过 255 字节。</li><li>SOCKS4 的“用户名”作为 user ID 使用；HTTP 认证使用 Basic 方式。</li></ul>
+socks socks.example.com:1080 SOCKS5
+legacy socks4.example.com:1080 alice: SOCKS4</code></pre>
+    <ul><li>代理名称必须唯一，且不能使用 <code>NoProxy</code>、<code>Default</code>、<code>System</code> 或 <code>None</code> 等保留名。</li><li>端口必须为 1–65535 的整数；小数端口不会再被静默截断，无效行会被跳过并写入警告日志。</li><li>SOCKS5 认证必须同时提供用户名和密码，每项 UTF-8 编码不超过 255 字节。</li><li>SOCKS4 的“用户名”作为 User ID 使用，不支持密码；HTTP 认证使用 Basic 方式，不受 SOCKS5 帧字段的 255 字节上限约束。</li></ul>
 
     <h2 id="listener">监听地址与安全</h2>
-    <div class="callout warning"><p>将 <code>LOCAL_ADDRESS</code> 改为 <code>0.0.0.0</code> 或局域网地址，会让其他设备有机会访问本地代理。PyProxySwitch 的本地入口没有客户端认证或访问控制；仅在受信网络中使用，并通过主机防火墙限制来源。</p></div>
+    <div class="callout warning"><p>PyProxySwitch 的本地入口没有客户端认证或访问控制，应用因此拒绝 <code>0.0.0.0</code>、局域网地址和其他非回环监听配置。若需要跨设备共享，请在外部部署具备认证与来源 ACL 的代理入口，不要尝试直接开放本地端口。</p></div>
     <p>修改上游代理不会重启监听器；修改 <code>LOCAL_PORT</code> 则必须重新绑定。如果新端口不可用，界面会恢复原配置并报告错误。</p>
 
     <h2 id="transport">连接与转发行为</h2>
-    <ul><li>代理核心在独立后台线程的单个 asyncio 事件循环中运行。</li><li>HTTPS CONNECT 与 SOCKS 连接采用双向 TCP 隧道，并使用传输层背压。</li><li>普通明文 HTTP 请求会显式使用 <code>Connection: close</code>，避免跨主机复用同一代理连接造成错误。</li><li>上游热切换只影响新连接，保证已建立会话的路由不会中途改变。</li></ul>
+    <ul><li>代理核心在独立后台线程的单个 asyncio 事件循环中运行，按方向使用 64 KiB 分块和 512 KiB 写缓冲高水位。</li><li>HTTPS CONNECT 与 SOCKS 连接采用双向 TCP 隧道，并使用传输层背压。</li><li>通过 SOCKS4/5 上游建立 SOCKS 隧道时，上游返回的绑定地址和端口会透传给本地客户端。</li><li>普通明文 HTTP 请求会显式使用 <code>Connection: close</code>，避免跨主机复用同一代理连接造成错误。</li><li>Windows Python 3.14 使用 SelectorEventLoop 并将有效连接上限限制为 200；其他支持环境保持默认事件循环和 512 上限。</li><li>上游热切换只影响新连接，保证已建立会话的路由不会中途改变。</li></ul>
 
     <h2 id="logs">日志与排障</h2>
     <p>日志文件名为 <code>PyProxySwitch.log</code>，单文件最大 5 MiB，保留 3 个轮转备份。连接失败、无效代理行、端口占用和配置写入失败都会记录。临时排障可用：</p>
-    <pre><code>pyproxyswitch-cli --log-level DEBUG</code></pre>
+    <pre><code>python -m pyproxyswitch --log-level DEBUG</code></pre>
   </article>
   <aside class="toc"><strong>本页目录</strong><a href="#files">用户数据</a><a href="#config">PPS.conf</a><a href="#proxy-list">proxy.txt</a><a href="#listener">监听安全</a><a href="#transport">转发行为</a><a href="#logs">日志排障</a></aside>
 </main>

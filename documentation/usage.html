@@ -19,9 +19,8 @@
     <p>安装会自动拉取 PySide6 与 platformdirs。</p>
 
     <h2 id="start">2. 启动</h2>
-    <p>安装后运行 <code>pyproxyswitch</code> 启动图形界面，或使用 <code>pyproxyswitch-cli</code> 命令入口。源码目录也可以直接运行：</p>
-    <pre><code>python PyProxySwitch.py
-python -m pyproxyswitch</code></pre>
+    <p>安装后运行 <code>pyproxyswitch</code> 启动图形界面。从 Git checkout 运行时，须先在仓库目录执行 <code>python -m pip install -e .</code>；不要直接运行源码脚本。安装后也可使用等价的模块入口：</p>
+    <pre><code>python -m pyproxyswitch</code></pre>
     <p>首次启动会在当前用户配置目录创建 <code>PPS.conf</code> 和 <code>proxy.txt</code>，不会写入 site-packages。</p>
 
     <h2 id="client">3. 配置网络应用</h2>
@@ -37,18 +36,18 @@ python -m pyproxyswitch</code></pre>
 test2 test2.com:8080 user:pass
 test3 1.2.3.4:80
 socks_proxy socksproxy.com:3128 SOCKS5</code></pre>
-    <p>认证信息和代理类型均可省略；省略类型时默认为 HTTP。代理列表在运行时直接读取，不再生成第三方后端的配置文件。</p>
+    <p>认证信息和代理类型均可省略；省略类型时默认为 HTTP。SOCKS4 只支持 User ID，不支持密码；批量格式应写作 <code>UserID:</code>，冒号后必须留空。代理列表在运行时直接读取，不再生成第三方后端的配置文件。</p>
 
     <h2 id="switch">5. 切换路由</h2>
     <p>右击系统托盘图标并选择上游。选择 <code>NoProxy</code> 表示直接连接目标，不经过上游代理。</p>
     <div class="callout"><p>上游切换不重启本地端口。切换时已经建立的连接继续使用原上游；此后建立的新连接使用新上游。因此测试切换结果时，请新开连接或重新加载应用。</p></div>
-    <p>为避免意外成为局域网公开代理，默认只监听 <code>127.0.0.1</code>。确需调整时，在 <code>PPS.conf</code> 中显式设置 <code>LOCAL_ADDRESS</code>，并同时配置适当的防火墙和访问边界。</p>
+    <p>本地入口没有客户端认证，因此应用只允许回环监听。把 <code>PPS.conf</code> 的 <code>LOCAL_ADDRESS</code> 改为 <code>0.0.0.0</code> 或其他非回环地址会被拒绝。</p>
 
     <h2 id="portable">6. 便携模式</h2>
     <p>便携模式把配置和日志保存在程序目录中，不向系统用户目录写入应用数据。Windows 单目录版解压后即可运行；包内的 <code>portable.ini</code> 会让配置写入 <code>config/</code>、日志写入 <code>logs/</code>。删除该标记即可恢复系统用户目录。</p>
     <p>源码、pip 和 exe 运行方式都可将环境变量 <code>PYPROXYSWITCH_HOME</code> 指向便携目录。路径优先级为：</p>
     <pre><code>PYPROXYSWITCH_HOME &gt; portable.ini（仅冻结程序） &gt; 系统用户目录</code></pre>
-    <p>维护者可运行 <code>uv run --group build python tools/build_nuitka.py</code>；uv 会按项目的 <code>build</code> 依赖组安装 Nuitka（以及 Linux 的 <code>patchelf</code>）并生成当前平台的便携 zip。Linux 还需要与构建解释器匹配的 Python 开发头文件；Windows 下默认为单目录 exe 版。编译中间文件写入 <code>build/nuitka/</code>，最终目录和 zip 写入 <code>release/</code>。</p>
+    <p>维护者应先用 <code>uv python find --system --no-managed-python --no-python-downloads --resolve-links 3.14</code> 找到系统 Python 3.14，再以该路径运行 <code>uv run --python &lt;path&gt; --group build python tools/build_nuitka.py</code>。uv 会安装 Nuitka（以及 Linux 的 <code>patchelf</code>）并生成当前平台的便携 zip。Linux 还需要与构建解释器匹配的 Python 开发头文件；Windows 下默认为单目录 exe 版。编译中间文件写入 <code>build/nuitka/</code>，最终目录和 zip 写入 <code>release/</code>。</p>
 
     <h2 id="uninstall">7. 卸载与数据清理</h2>
     <pre><code>pip uninstall PyProxySwitch
@@ -63,15 +62,15 @@ pipx uninstall PyProxySwitch</code></pre>
     </ul>
     <p>通过 <code>pip</code> 安装时，PySide6、platformdirs 等依赖也会保留，不再需要时请另行卸载。便携版只需删除程序文件夹。</p>
 
-    <h2 id="cli">命令行选项</h2>
-    <pre><code>pyproxyswitch-cli --version
-pyproxyswitch-cli --log-level DEBUG</code></pre>
-    <p><code>--log-level</code> 可选 <code>DEBUG</code>、<code>INFO</code>、<code>WARNING</code> 或 <code>ERROR</code>，用于覆盖本次启动的控制台日志级别。</p>
+    <h2 id="cli">图形界面启动参数</h2>
+    <pre><code>python -m pyproxyswitch --version
+python -m pyproxyswitch --log-level DEBUG</code></pre>
+    <p>目前没有无头 CLI；模块入口仍会启动图形界面。<code>--log-level</code> 可选 <code>DEBUG</code>、<code>INFO</code>、<code>WARNING</code> 或 <code>ERROR</code>，用于覆盖本次启动的控制台日志级别。</p>
 
     <h2 id="stop">退出</h2>
     <p>从托盘菜单选择“退出”。程序会停止接受新连接，并妥善结束本地代理服务。关闭设置窗口不会退出托盘程序。</p>
   </article>
-  <aside class="toc"><strong>本页目录</strong><a href="#install">安装</a><a href="#start">启动</a><a href="#client">配置应用</a><a href="#add">添加代理</a><a href="#switch">切换路由</a><a href="#portable">便携模式</a><a href="#uninstall">卸载</a><a href="#cli">命令行</a><a href="#stop">退出</a></aside>
+  <aside class="toc"><strong>本页目录</strong><a href="#install">安装</a><a href="#start">启动</a><a href="#client">配置应用</a><a href="#add">添加代理</a><a href="#switch">切换路由</a><a href="#portable">便携模式</a><a href="#uninstall">卸载</a><a href="#cli">启动参数</a><a href="#stop">退出</a></aside>
 </main>
 <footer class="site-footer"><div class="inner"><p>下一步：<a href="customization.html">配置与高级说明</a></p><p><a href="../documentation.html">返回文档</a></p></div></footer>
 </body>

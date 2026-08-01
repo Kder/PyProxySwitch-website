@@ -30,7 +30,7 @@
   <section>
     <h2>工作方式</h2>
     <p class="lede">把浏览器、命令行工具或其他网络应用的代理统一设置为 <code>127.0.0.1:8888</code>。之后只在 PyProxySwitch 的托盘菜单中切换上游，无需反复修改每个应用。</p>
-    <div class="callout"><p><strong>默认更安全：</strong>服务仅监听 <code>127.0.0.1</code>，不会意外成为局域网公开代理。确需远程访问时，可在 <code>PPS.conf</code> 中显式修改 <code>LOCAL_ADDRESS</code>，并自行配置防火墙和访问边界。</p></div>
+    <div class="callout"><p><strong>强制回环监听：</strong>内置代理没有客户端认证，因此应用只允许 <code>127.0.0.1</code>、<code>::1</code> 等回环地址。把 <code>LOCAL_ADDRESS</code> 改为 <code>0.0.0.0</code> 或局域网地址会被拒绝，避免意外成为开放代理。</p></div>
   </section>
 
   <section>
@@ -39,7 +39,7 @@
       <thead><tr><th>方向</th><th>支持</th><th>说明</th></tr></thead>
       <tbody>
         <tr><td>客户端 → PPS</td><td>HTTP、HTTPS CONNECT、SOCKS4/SOCKS4a、SOCKS5</td><td>同一个本地 TCP 端口自动识别协议</td></tr>
-        <tr><td>PPS → 上游</td><td>HTTP、SOCKS4、SOCKS5、直连</td><td>支持 HTTP Basic 与 SOCKS5 用户名/密码认证</td></tr>
+        <tr><td>PPS → 上游</td><td>HTTP、SOCKS4、SOCKS5、直连</td><td>支持 HTTP Basic、SOCKS5 用户名/密码；SOCKS4 仅使用 User ID</td></tr>
         <tr><td>范围</td><td>TCP 代理</td><td>不提供 SOCKS BIND、SOCKS5 UDP ASSOCIATE 或内容缓存</td></tr>
       </tbody>
     </table>

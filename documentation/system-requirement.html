@@ -23,21 +23,26 @@
       <tr><td>本地 HTTP 正向代理</td><td>支持</td></tr><tr><td>HTTPS CONNECT 隧道</td><td>支持</td></tr>
       <tr><td>本地 SOCKS4 / SOCKS4a / SOCKS5 CONNECT</td><td>支持</td></tr>
       <tr><td>HTTP / SOCKS4 / SOCKS5 上游</td><td>支持</td></tr>
-      <tr><td>HTTP Basic 上游认证</td><td>支持</td></tr><tr><td>SOCKS5 用户名/密码认证</td><td>支持</td></tr>
+      <tr><td>HTTP Basic 上游认证</td><td>支持</td></tr><tr><td>SOCKS5 用户名/密码认证</td><td>支持；每项 UTF-8 编码最多 255 字节</td></tr>
+      <tr><td>SOCKS4 User ID</td><td>支持；SOCKS4 协议不支持密码</td></tr>
+      <tr><td>SOCKS4/5 上游 BND 地址透传</td><td>支持</td></tr>
       <tr><td>NoProxy 直接连接</td><td>支持</td></tr>
     </tbody></table>
 
     <h2 id="limits">当前限制</h2>
-    <ul><li>仅代理 TCP 流量，不实现 SOCKS5 UDP ASSOCIATE。</li><li>不实现 SOCKS BIND。</li><li>不提供内容缓存、内容过滤、PAC 文件生成或透明代理。</li><li>本地入口不提供客户端身份认证；默认回环监听是主要安全边界。</li><li>普通明文 HTTP 每个客户端连接处理一个请求；HTTPS CONNECT 与 SOCKS 隧道不受此限制。</li></ul>
+    <ul><li>仅代理 TCP 流量，不实现 SOCKS5 UDP ASSOCIATE。</li><li>不实现 SOCKS BIND。</li><li>不提供内容缓存、内容过滤、PAC 文件生成或透明代理。</li><li>本地入口不提供客户端身份认证，因此应用只允许回环监听并拒绝非回环地址。</li><li>Windows Python 3.14 为规避 Proactor 关闭竞态使用 SelectorEventLoop，有效连接上限为 200；其他环境的默认上限为 512。</li><li>普通明文 HTTP 每个客户端连接处理一个请求；HTTPS CONNECT 与 SOCKS 隧道不受此限制。</li></ul>
 
     <h2 id="build">开发与构建</h2>
-    <p>修改 Qt Designer 文件后，运行：</p>
-    <pre><code>python tools/generate_ui.py
-python tools/generate_ui.py --check</code></pre>
+    <p>项目固定使用系统 Python 3.14。先运行下列命令并记下输出路径，再通过 uv 运行所有项目脚本：</p>
+    <pre><code>uv python find --system --no-managed-python --no-python-downloads --resolve-links 3.14
+
+# 修改 Qt Designer 文件后
+uv run --python &lt;resolved-path&gt; python tools/generate_ui.py
+uv run --python &lt;resolved-path&gt; python tools/generate_ui.py --check</code></pre>
     <p>更新和编译翻译：</p>
-    <pre><code>python tools/generate_i18n.py update
-python tools/generate_i18n.py compile
-python tools/generate_i18n.py --check</code></pre>
+    <pre><code>uv run --python &lt;resolved-path&gt; python tools/generate_i18n.py update
+uv run --python &lt;resolved-path&gt; python tools/generate_i18n.py compile
+uv run --python &lt;resolved-path&gt; python tools/generate_i18n.py --check</code></pre>
     <p>这些脚本使用当前 Python 环境中的 PySide6 工具，并支持 Windows、Linux 与 macOS。</p>
   </article>
   <aside class="toc"><strong>本页目录</strong><a href="#requirements">运行要求</a><a href="#supported">支持协议</a><a href="#limits">当前限制</a><a href="#build">开发构建</a></aside>

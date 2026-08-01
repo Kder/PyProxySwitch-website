@@ -6,9 +6,12 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-
 ROOT = Path(__file__).resolve().parents[1]
 EXTERNAL_SCHEMES = {"http", "https", "mailto", "tel", "data"}
+OBSOLETE_SNIPPETS = {
+    "pyproxyswitch-cli": "removed command entry point",
+    "python PyProxySwitch.py": "unsupported direct source launch",
+}
 
 
 class ReferenceParser(HTMLParser):
@@ -46,6 +49,11 @@ def validate_page(page: Path) -> list[str]:
 
     if "<meta charset=\"utf-8\"" not in content:
         errors.append(f"{page.relative_to(ROOT)}: missing UTF-8 metadata")
+    for snippet, reason in OBSOLETE_SNIPPETS.items():
+        if snippet in content:
+            errors.append(
+                f"{page.relative_to(ROOT)}: obsolete text {snippet!r} ({reason})"
+            )
     return errors
 
 

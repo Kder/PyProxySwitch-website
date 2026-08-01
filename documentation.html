@@ -9,7 +9,7 @@
 <header class="site-header"><nav class="nav" aria-label="主导航"><a class="brand" href="index.html"><img src="images/PyProxySwitch-Logo.png" alt=""><span>PyProxySwitch</span></a><div class="nav-links"><a href="index.html">首页</a><a href="download.html">下载</a><a href="documentation.html" aria-current="page">文档</a><a href="changelog.html">更新记录</a><a href="screenshot.html">界面</a><a href="support.html">支持</a></div></nav><div class="hero compact"><h1>使用文档</h1><p>适用于 PyProxySwitch 4.0.4。先完成快速开始，再按需查阅配置和协议细节。</p></div></header>
 <main class="page">
   <section class="grid">
-    <article class="card"><h2><a href="documentation/usage.html">快速开始与日常使用</a></h2><p>安装、启动、配置客户端、添加代理、托盘切换以及命令行参数。</p></article>
+    <article class="card"><h2><a href="documentation/usage.html">快速开始与日常使用</a></h2><p>安装、启动、配置客户端、添加代理、托盘切换以及图形界面启动参数。</p></article>
     <article class="card"><h2><a href="documentation/customization.html">配置与高级说明</a></h2><p>用户数据目录、<code>PPS.conf</code>、<code>proxy.txt</code>、认证、日志和监听地址。</p></article>
     <article class="card"><h2><a href="documentation/system-requirement.html">系统要求与限制</a></h2><p>Python、PySide6、支持平台、协议能力和当前明确不支持的功能。</p></article>
   </section>
@@ -20,6 +20,8 @@
       <li>上游切换不会重启本地监听器；已有连接与新连接的路由边界清晰可预期。</li>
       <li><code>PPS.conf</code> 和 <code>proxy.txt</code> 统一存放到当前用户配置目录，不再写入安装目录或 <code>site-packages</code>。</li>
       <li>支持 Windows、Linux 和 macOS；CI 当前覆盖 Python 3.11–3.14，项目声明最低版本为 Python 3.11。</li>
+      <li>应用强制使用回环监听，避免无认证的本地入口因误配置成为开放代理。</li>
+      <li>Windows Python 3.14 使用 SelectorEventLoop，并将有效连接上限限制为 200；其他环境保持默认事件循环和 512 上限。</li>
     </ul>
   </section>
 </main>
