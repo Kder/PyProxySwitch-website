@@ -1,10 +1,11 @@
 <!doctype html>
 <html lang="zh-CN">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="PyProxySwitch 从 0.9.0 到 4.0.5 的版本更新记录。"><title>版本更新记录 — PyProxySwitch</title><link rel="stylesheet" href="css/style.css"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="PyProxySwitch 从 0.9.0 到 4.1.0 的版本更新记录。"><title>版本更新记录 — PyProxySwitch</title><link rel="stylesheet" href="css/style.css"></head>
 <body>
 <header class="site-header"><nav class="nav" aria-label="主导航"><a class="brand" href="index.html"><img src="images/PyProxySwitch-Logo.png" alt=""><span>PyProxySwitch</span></a><div class="nav-links"><a href="index.html">首页</a><a href="download.html">下载</a><a href="documentation.html">文档</a><a href="changelog.html" aria-current="page">更新记录</a><a href="screenshot.html">界面</a><a href="support.html">支持</a></div></nav><div class="hero compact"><h1>版本更新记录</h1><p>重点记录架构、兼容性与用户可见行为变化。</p></div></header>
 <main class="page layout">
 <article class="content">
+  <section class="release" id="v410"><h2>4.1.0</h2><time datetime="2026-08-08">2026-08-08</time><p>新增命令行代理管理与前台监听、单实例唤起、配置热重载与上游连通性检测，并强化代理协议与发布 CI 稳定性。</p><ul><li>新增 list/current/use/add/del/start 子命令，可在不启动 GUI 的情况下管理代理并前台运行本地监听器。</li><li>通过 QLocalServer 强制单实例运行；二次启动会唤起已有实例，并在端口被占用时定位占用进程。</li><li>自动监视配置文件目录与文件，外部原地修改或原子替换后无需重开对话框即可热重载并重新应用路由。</li><li>在配置对话框中后台检测各上游连通性并以颜色标示，托盘新增复制监听地址和打开配置目录操作，表格与对话框统一掩码显示代理密码。</li><li>加固原生代理：被拒绝的上传保留早期响应、限制残留上传排空、修复断连后的重复 asyncio 写警告，并收紧 SOCKS4/用户名等边界校验。</li><li>统一 LF 与生成文件规则，CI 使用 uv 并在测试前重装项目包以刷新版本元数据，避免 versioning 测试误报。</li></ul></section>
   <section class="release" id="v405"><h2>4.0.5</h2><time datetime="2026-08-01">2026-08-01</time><p>强化 Windows Python 3.14 代理稳定性与监听安全，修正 SOCKS 链式语义，并统一发布制品。</p><ul><li>仅在 Windows Python 3.14 使用 SelectorEventLoop 规避 Proactor 关闭竞态，将有效连接上限安全地限制为 200，并增加 200 条真实隧道压力回归。</li><li>无客户端认证时拒绝所有非回环监听，严格拒绝小数或布尔端口，并在 GUI 中恢复无效端口输入且正确区分启动与重配置错误。</li><li>透传 SOCKS4/5 上游的 BND.ADDR 与 BND.PORT，严格校验 SOCKS4 响应版本，明确 SOCKS4 仅支持 User ID，并只对 SOCKS5 凭据应用 255 字节限制。</li><li>在创建日志处理器前验证目录可写性，补强 Linux Python 开发头文件、patchelf 和打包输入的构建与 CI 校验，并确保发布准备可安全重试。</li><li>移除名不副实的无头 CLI 入口，修正源码安装、性能和安全文档，并让 GitHub Release 与 PyPI 消费同一次构建的 wheel 和 sdist。</li></ul></section>
   <section class="release" id="v404"><h2>4.0.4</h2><time datetime="2026-07-27">2026-07-27</time><p>强化原生代理协议处理和双语错误体系，并完善安全、可复现的发布自动化。</p><ul><li>严格校验 HTTP 请求与响应报文边界、分块编码、协议升级和 CONNECT 隧道，并补强超时、连接上限、目标策略与关闭流程。</li><li>为代理校验与运行时错误引入稳定错误码和结构化参数，在 GUI 与 CLI 边界统一中英文展示。</li><li>修复代理认证编辑和监听器重新配置的边界情况，并使 Nuitka 构建版本直接来源于 Git。</li><li>自动编排发布准备与发布操作，校验制品和 GitHub Tests，并支持签名标签的安全重试与一致复用。</li><li>新增标签触发的 GitHub Release 制品流程，收紧 CI 与 SourceForge 镜像配置，整理 Nuitka 构建依赖和维护文档。</li></ul></section>
   <section class="release" id="v403"><h2>4.0.3</h2><time datetime="2026-07-25">2026-07-25</time><p>完善网站子模块、发布文档和 Windows 可执行版国际化。</p><ul><li>将 htdocs 配置为独立网站子模块，并同步最新中英文使用文档。</li><li>以 releases.toml 自动生成 CHANGELOG 和网站更新内容，并在 CI 中校验发布标签。</li><li>修正项目仓库与问题反馈链接，将维护者发布流程移至 RELEASING.md。</li><li>修复 Nuitka 的 Qt 翻译目录，使 exe 标准按钮正确显示中文。</li></ul></section>
@@ -14,8 +15,8 @@
   <section class="release" id="v390"><h2>3.9.0</h2><p>重构用户界面，改进配置管理、日志、自定义路径和命令行参数支持。</p></section>
   <section class="release" id="v380"><h2>3.8.0</h2><time datetime="2026-03-17">2026-03-17</time><p>重构代码，改进进程处理、异常处理和日志功能。</p></section>
   <section class="release" id="v37"><h2>3.7</h2><time datetime="2026-03-09">2026-03-09</time><p>图形界面迁移至 PySide6。</p></section>
-  <section class="release" id="v36"><h2>3.6</h2><time datetime="2026-03-08">2026-03-08</time><p>新增严格的代理参数验证，推进现代 Qt 迁移，重构配置并移除过时构建脚本。</p></section>
   <span id="legacy"></span>
+  <section class="release" id="v36"><h2>3.6</h2><time datetime="2026-03-08">2026-03-08</time><p>新增严格的代理参数验证，推进现代 Qt 迁移，重构配置并移除过时构建脚本。</p></section>
   <section class="release" id="v352"><h2>3.5.2</h2><time datetime="2011-03-26">2011-03-26</time><p>修复 Windows 启动时找不到模块、Python 3.2 输入兼容和路径处理问题。</p></section>
   <section class="release" id="v351"><h2>3.5.1</h2><p>移除 Windows 版 3proxy，完善中文路径支持并修复 IP Relay 启动问题。</p></section>
   <section class="release" id="v35"><h2>3.5</h2><time datetime="2011-03-02">2011-03-02</time><p>增加图形化批量代理管理，改用 tableView，并重构异常处理和界面布局。</p></section>
@@ -57,7 +58,7 @@
   <section class="release" id="v090"><h2>0.9.0</h2><time datetime="2009-08-20">2009-08-20</time><p>解决 CreatePopupMenu 问题。</p></section>
   <p class="muted">本页由主仓库的 <code>releases.toml</code> 自动生成，请勿直接修改。</p>
 </article>
-<aside class="toc"><strong>版本</strong><a href="#v405">4.0.5</a><a href="#v404">4.0.4</a><a href="#v403">4.0.3</a><a href="#v402">4.0.2</a><a href="#v401">4.0.1</a><a href="#v400">4.0.0</a><a href="#v390">3.9.0</a><a href="#v380">3.8.0</a><a href="#v37">3.7</a><a href="#v36">3.6</a><a href="#v352">更早版本</a></aside>
+<aside class="toc"><strong>版本</strong><a href="#v410">4.1.0</a><a href="#v405">4.0.5</a><a href="#v404">4.0.4</a><a href="#v403">4.0.3</a><a href="#v402">4.0.2</a><a href="#v401">4.0.1</a><a href="#v400">4.0.0</a><a href="#v390">3.9.0</a><a href="#v380">3.8.0</a><a href="#v37">3.7</a><a href="#v36">更早版本</a></aside>
 </main>
-<footer class="site-footer"><div class="inner"><p>当前版本 4.0.5</p><p><a href="https://github.com/kder/PyProxySwitch/commits/master/">完整提交历史</a></p></div></footer>
+<footer class="site-footer"><div class="inner"><p>当前版本 4.1.0</p><p><a href="https://github.com/kder/PyProxySwitch/commits/master/">完整提交历史</a></p></div></footer>
 </body></html>
