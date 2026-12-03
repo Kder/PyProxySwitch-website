@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="PyProxySwitch 安装、卸载、便携模式、代理添加和托盘切换指南。">
+  <meta name="description" content="PyProxySwitch 安装、卸载、便携模式、代理添加、托盘切换和命令行使用指南。">
   <title>快速开始与日常使用 — PyProxySwitch</title><link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
@@ -62,15 +62,22 @@ pipx uninstall PyProxySwitch</code></pre>
     </ul>
     <p>通过 <code>pip</code> 安装时，PySide6、platformdirs 等依赖也会保留，不再需要时请另行卸载。便携版只需删除程序文件夹。</p>
 
-    <h2 id="cli">图形界面启动参数</h2>
+    <h2 id="cli">命令行使用</h2>
+    <p>安装后可在终端查看配置，并在前台运行本地代理。以下示例列出已配置的代理、查看当前选择与监听地址，再以 <code>NoProxy</code> 直接连接目标：</p>
+    <pre><code>pyproxyswitch list
+pyproxyswitch current
+pyproxyswitch start NoProxy</code></pre>
+    <p>默认监听 <code>127.0.0.1:8888</code>，实际地址和端口以 <code>PPS.conf</code> 为准。运行期间保持终端打开，按 <code>Ctrl+C</code> 停止监听。使用已添加的上游时，将 <code>NoProxy</code> 替换为对应的代理名称；省略名称的 <code>pyproxyswitch start</code> 会使用已保存的选择。</p>
+    <p><code>pyproxyswitch use 代理名称</code> 保存下次启动的选择。添加、删除等命令和参数可通过 <code>pyproxyswitch --help</code> 与 <code>pyproxyswitch add --help</code> 查看。直接运行 <code>pyproxyswitch</code> 会启动图形界面。</p>
+    <p>也可以使用等价的模块入口，并指定本次运行的日志级别：</p>
     <pre><code>python -m pyproxyswitch --version
-python -m pyproxyswitch --log-level DEBUG</code></pre>
-    <p>目前没有无头 CLI；模块入口仍会启动图形界面。<code>--log-level</code> 可选 <code>DEBUG</code>、<code>INFO</code>、<code>WARNING</code> 或 <code>ERROR</code>，用于覆盖本次启动的控制台日志级别。</p>
+python -m pyproxyswitch --log-level DEBUG start NoProxy</code></pre>
+    <p><code>--log-level</code> 放在子命令前，可选 <code>DEBUG</code>、<code>INFO</code>、<code>WARNING</code> 或 <code>ERROR</code>，用于覆盖本次运行的控制台日志级别。</p>
 
     <h2 id="stop">退出</h2>
     <p>从托盘菜单选择“退出”。程序会停止接受新连接，并妥善结束本地代理服务。关闭设置窗口不会退出托盘程序。</p>
   </article>
-  <aside class="toc"><strong>本页目录</strong><a href="#install">安装</a><a href="#start">启动</a><a href="#client">配置应用</a><a href="#add">添加代理</a><a href="#switch">切换路由</a><a href="#portable">便携模式</a><a href="#uninstall">卸载</a><a href="#cli">启动参数</a><a href="#stop">退出</a></aside>
+  <aside class="toc"><strong>本页目录</strong><a href="#install">安装</a><a href="#start">启动</a><a href="#client">配置应用</a><a href="#add">添加代理</a><a href="#switch">切换路由</a><a href="#portable">便携模式</a><a href="#uninstall">卸载</a><a href="#cli">命令行使用</a><a href="#stop">退出</a></aside>
 </main>
 <footer class="site-footer"><div class="inner"><p>下一步：<a href="customization.html">配置与高级说明</a></p><p><a href="../documentation.html">返回文档</a></p></div></footer>
 </body>
